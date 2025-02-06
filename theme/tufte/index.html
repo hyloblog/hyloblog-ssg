@@ -1,0 +1,27 @@
+ <html>
+	<head>
+		<title>{{ .Title }}</title>
+
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tufte-css@1.8.0/tufte.min.css">
+	</head>
+	<body>
+		<article>
+		<section>
+		{{ .Head }}
+		{{ .Content }}
+		</section>
+
+		<section>
+		{{ range .Posts }}
+		<div>
+			<h2><a href="{{ .Link }}">{{ .Title }}{{ if .Category }}</a> <small>{{ .Category }}</small>{{ end }}</h2>
+
+		</div>
+		{{ end }}
+		</section>
+		<section>
+		{{ .Foot }}
+		</section>
+		</article>
+	</body>
+</html>
